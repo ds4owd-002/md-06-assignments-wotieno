@@ -1,0 +1,174 @@
+---
+title: "Cross-references with Quarto"
+subtitle: "Tables & Figures"
+format:
+  html:
+    embed-resources: true
+    toc: true
+execute:
+  warning: false
+editor: visual
+editor_options:
+  chunk_output_type: console
+---
+
+```{r}
+#| label: load-packages
+#| warning: false
+
+library(tidyverse)
+library(gt)
+library(gapminder)
+```
+
+## Introduction
+
+Cross-references help readers navigate documents by providing numbered references and clickable links to entities like figures and tables. In this assignment, you will practice creating cross-references in Quarto documents using the gapminder dataset.
+
+The gapminder dataset contains information about life expectancy, population, and GDP per capita for countries around the world from 1952 to 2007.
+
+::: callout-tip
+## Cross-reference steps
+
+To create a cross-reference:
+
+1.  Add a caption to your figure or table
+2.  Give an ID to your figure or table, starting with `fig-` or `tbl-`
+3.  Refer to it with `@fig-...` or `@tbl-...`
+:::
+
+## Task 1: Explore the data
+
+Before creating tables and figures, get familiar with the gapminder data.
+
+1.  Run the code chunk below to view the first few rows of the gapminder dataset.
+
+2.  Identify the variables (columns) in the dataset.
+
+3.  Note the range of years covered in the data.
+
+```{r}
+#| label: explore-data
+
+# View the structure of the data
+glimpse(gapminder)
+
+# View the first few rows
+head(gapminder)
+
+```
+
+## Task 2: Create a summary table with cross-reference
+
+1.  Run the code chunk below to see the output.
+
+2.  Notice that the code chunk has a label (`tbl-life-exp`) and a caption (`tbl-cap`). These are required for cross-referencing.
+
+3.  Add a sentence below the code chunk that references the table using `@tbl-life-exp`.
+
+4.  Render the document to see how the cross-reference appears.
+
+```{r}
+#| label: tbl-life-exp
+#| tbl-cap: Average life expectancy by continent in 2007
+
+gapminder |>
+  filter(year == 2007) |>
+  group_by(continent) |>
+  summarise(
+    n_countries = n(),
+    mean_life_exp = mean(lifeExp),
+    min_life_exp = min(lifeExp),
+    max_life_exp = max(lifeExp)
+  ) |>
+  gt() |>
+  fmt_number(columns = c(mean_life_exp, min_life_exp, max_life_exp),
+             decimals = 1)
+```
+
+Add your cross-reference sentence here:
+
+## Task 3: Create a scatter plot with cross-reference
+
+1.  The code chunk below creates a scatter plot showing the relationship between GDP per capita and life expectancy.
+
+2.  Add a label to the code chunk that starts with `fig-`
+
+3.  Add a caption using `fig-cap` that describes what the plot shows.
+
+4.  Write a sentence that references your figure using the label you created.
+
+5.  Render the document to verify the cross-reference works.
+
+Write your cross-reference sentence here before the code chunk:
+
+```{r}
+
+gapminder |>
+  filter(year == 2007) |>
+  ggplot(aes(x = gdpPercap, y = lifeExp, color = continent, size = pop)) +
+  geom_point(alpha = 0.7) +
+  scale_x_log10(labels = scales::label_dollar()) +
+  scale_size_continuous(labels = scales::label_number(scale = 1e-6, suffix = "M")) +
+  labs(
+    x = "GDP per capita (USD)",
+    y = "Life expectancy (years)",
+    color = "Continent",
+    size = "Population"
+  ) +
+  theme_minimal()
+```
+
+## Task 4: Create your own table
+
+1.  Create a code chunk that produces a table showing the top 10 countries with the highest GDP per capita in 2007.
+
+2.  Add an appropriate label starting with `tbl-`
+
+3.  Add a descriptive caption.
+
+4.  Write a sentence that cross-references your table.
+
+5.  Render the document to verify everything works.
+
+Hint: You will need to use `filter()`, `arrange()`, `slice_head()`, and `gt()`.
+
+Your cross-reference sentence:
+
+```{r}
+
+# Your code here
+
+```
+
+## Task 5: Create your own figure
+
+1.  Create a code chunk that produces a line plot showing how life expectancy changed over time (1952-2007) for Uganda, Switzerland, and Peru.
+
+2.  Add an appropriate label starting with `fig-`
+
+3.  Add a descriptive caption.
+
+4.  Write a sentence that cross-references your figure.
+
+5.  Render the document to verify everything works.
+
+Hint: You will need to use `filter()` to select the three countries and `geom_line()` for the plot.
+
+Your cross-reference sentence:
+
+```{r}
+
+# Your code here
+
+```
+
+## Task 6: Data communication
+
+Add your name as the author in the YAML header at the top of this document.
+
+Render the document and fix any errors that occur.
+
+## Task 7: Commit & Push & Issue
+
+Refer back to the instructions on the course website to complete the assignment: https://ds4owd-002.github.io/website/content/assignments/md-06/am-06-1-cross-references.html
