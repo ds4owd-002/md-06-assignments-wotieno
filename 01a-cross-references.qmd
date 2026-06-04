@@ -13,6 +13,11 @@ editor_options:
 ---
 
 ```{r}
+library(usethis) 
+use_git_config(user.name = "wotieno", user.email = "wycliffeawino246@gmail.com")
+```
+
+```{r}
 #| label: load-packages
 #| warning: false
 
@@ -70,7 +75,7 @@ head(gapminder)
 
 ```{r}
 #| label: tbl-life-exp
-#| tbl-cap: Average life expectancy by continent in 2007
+#| tbl-cap: "Average life expectancy by continent in 2007"
 
 gapminder |>
   filter(year == 2007) |>
@@ -86,7 +91,7 @@ gapminder |>
              decimals = 1)
 ```
 
-Add your cross-reference sentence here:
+Add your cross-reference sentence here: @tbl-life-exp summarizes the mean and distribution of life expectancy by continents in the year 2007.
 
 ## Task 3: Create a scatter plot with cross-reference
 
@@ -100,9 +105,11 @@ Add your cross-reference sentence here:
 
 5.  Render the document to verify the cross-reference works.
 
-Write your cross-reference sentence here before the code chunk:
+Write your cross-reference sentence here before the code chunk: @fig-GDP-life-exp shows the distribution of life expectancy by the GDP per capita in the year 2007
 
 ```{r}
+#| label: fig-GDP-life-exp
+#| fig-cap: Scatter plot of GDP per capita versus life expectancy in 2007
 
 gapminder |>
   filter(year == 2007) |>
@@ -133,12 +140,28 @@ gapminder |>
 
 Hint: You will need to use `filter()`, `arrange()`, `slice_head()`, and `gt()`.
 
-Your cross-reference sentence:
+Your cross-reference sentence: @tbl-top-gdp shows the leading 10 countries by GDP per capita
 
 ```{r}
+#| label: tbl-top-gdp
+#| tbl-cap: Top 10 countries by GDP per capita in 2007
 
-# Your code here
-
+gapminder |>
+  filter(year == 2007) |>
+  arrange(desc(gdpPercap)) |>
+  slice_head(n = 10) |>
+  select(country, continent, gdpPercap, lifeExp, pop) |>
+  gt() |>
+  fmt_number(columns = gdpPercap, decimals = 1) |>
+  fmt_number(columns = lifeExp, decimals = 1) |>
+  fmt_number(columns = pop, decimals = 0) |>
+  cols_label(
+    country = "Country",
+    continent = "Continent",
+    gdpPercap = "GDP per capita",
+    lifeExp = "Life expectancy",
+    pop = "Population"
+  )
 ```
 
 ## Task 5: Create your own figure
@@ -155,12 +178,23 @@ Your cross-reference sentence:
 
 Hint: You will need to use `filter()` to select the three countries and `geom_line()` for the plot.
 
-Your cross-reference sentence:
+Your cross-reference sentence: @fig-life-trend shows the comparison in life expediencies over the years between Uganda, Switzerland, and Peru
 
 ```{r}
+#| label: fig-life-trend
+#| fig-cap: Life expectancy trends for Uganda, Switzerland, and Peru (1952-2007)
 
-# Your code here
-
+gapminder |>
+  filter(country %in% c("Uganda", "Switzerland", "Peru")) |>
+  ggplot(aes(x = year, y = lifeExp, color = country)) +
+  geom_line(linewidth = 0.5) +
+  geom_point(size = 1) +
+  labs(
+    x = "Year",
+    y = "Life expectancy (years)",
+    color = "Country"
+  ) +
+  theme_minimal()
 ```
 
 ## Task 6: Data communication

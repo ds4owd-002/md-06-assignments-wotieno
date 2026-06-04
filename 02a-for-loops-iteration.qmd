@@ -12,6 +12,11 @@ editor_options:
 ---
 
 ```{r}
+library(usethis) 
+use_git_config(user.name = "wotieno", user.email = "wycliffeawino246@gmail.com")
+```
+
+```{r}
 #| label: load-packages
 
 library(tidyverse)
@@ -119,19 +124,19 @@ san |>
 
 1.  If you were to write out the code for all 8 regions, how many lines of code would you need approximately? (Each plot has about 16 lines)
 
-**Answer:**
+**Answer: 14 lines by 8 regions = 112 lines of code**
 
 2.  What would you need to change if you wanted to increase the base font size in the plots from the default to 14? At how many locations?
 
-**Answer:**
+**Answer: set the theme base_size to 14, currently it is empty so it resorts to default.**
 
 3.  What happens if you have an error in your code (e.g., wrong column name)? How many places do you need to fix?
 
-**Answer:**
+**Answer: In all the 14 plots**
 
 4.  Why is this approach not sustainable or maintainable?
 
-**Answer:**
+**Answer: It is not efficient**
 
 # Task 2: When Do You Need a For-Loop?
 
@@ -185,20 +190,20 @@ san |>
 
 1.  What is the difference between the plot above and the plots in Task 1.1?
 
-**Answer:**
+**Answer: In Task 1.1 we create multiple separate plots hence no need to use a for loop; In Task 2.2, we create one plot for all the regions (in the same axes).**
 
 2.  Name two examples when you need a for-loop:
 
-**Answer:**
+**Answer: When creating multiple separate plots; this should also apply to when executing multiple independent tasks concurrently**
 
 3.  Name two examples when you do not need a for-loop:
 
-**Answer:**
+**Answer: Summarizing data by groups works with group_by() and summarize() as shown in the example above; One operation that apply to other cases also don't need a for loop.**
 
 4.  Complete the decision rule:
 
--   ✅ **For-loop needed:** When you need multiple \_\_\_\_\_\_\_\_\_\_ outputs
--   ❌ **No for-loop:** When you work with all data \_\_\_\_\_\_\_\_\_\_
+-   ✅ **For-loop needed:** When you need multiple independent outputs
+-   ❌ **No for-loop:** When you work with all data together
 
 # Task 3: Writing a For-Loop
 
@@ -218,16 +223,17 @@ regions
 
 **Questions:**
 
-1.  What type is the `regions` vector? (Use `typeof()` or `class()`)
+1.  What type is the `regions` vector? (Use `typeof()` or `class()`) - It is a character vector
 
 ```{r}
-
+typeof(regions)
+class(regions)
 ```
 
-2.  How many elements does the vector have?
+2.  How many elements does the vector have? - 8 elements
 
 ```{r}
-
+list(regions)
 ```
 
 ## 3.2 Step 2: Write the For-Loop
@@ -265,7 +271,7 @@ for (i in seq_along(regions)) {
 
 1.  How many plots are created?
 
-**Answer:**
+**Answer: 8 separate plots**
 
 2.  What does `seq_along(regions)` do? Test it separately and describe it:
 
@@ -273,7 +279,7 @@ for (i in seq_along(regions)) {
 seq_along(regions)
 ```
 
-**Answer:**
+**Answer: It returns the plots in the order set out in the vector.**
 
 3.  What happens when `i = 1`? Which region is used? Test it:
 
@@ -282,15 +288,15 @@ seq_along(regions)
 regions[[1]]
 ```
 
-**Answer:**
+**Answer: Australia and New Zealand**
 
 4.  Why do we need `print(plot_current)` in the loop?
 
-**Answer:**
+**Answer:** `print(plot_current)`**displays the plots, which are not displayed by default**
 
 5.  Compare copy-paste and for-loop: What are the three most important advantages of the for-loop?
 
-**Answer:**
+**Answer: The code is efficient - much less lines of code; The plot is clean and can be interpreted; The code can be easily automated and debugged**
 
 ## Task 4: Data Communication
 
